@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Real-Time Collaborative Canvas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stats { font-size: 11px; color: #666; margin-left: 10px; font-family: monospace; }
+        #fileInput { display: none; }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div class="group">
+            <label>Color:</label>
+            <input type="color" id="colorPicker" value="#000000">
+        </div>
+        <div class="group">
+            <label>Size:</label>
+            <input type="range" id="brushSize" min="2" max="50" value="5">
+        </div>
+        
+        <div class="group">
+            <button id="brushBtn" class="active" title="Brush">✏️</button>
+            <button id="rectBtn" title="Rectangle Tool">⬜</button>
+            <button id="eraserBtn" title="Eraser">🧼</button>
+        </div>
+
+        <div class="group actions">
+            <button id="undoBtn" title="Undo">↩️</button>
+            <button id="redoBtn" title="Redo">↪️</button>
+        </div>
+
+        <div class="group">
+            <button id="saveBtn" title="Download Image">💾</button>
+            <button id="jsonLoadBtn" title="Load Session">📂</button>
+            <input type="file" id="fileInput" accept=".json">
+        </div>
+
+        <div class="group user-list-container">
+            <span id="userCount" style="margin-right: 10px; font-weight: bold;">1</span>
+            <div id="user-list"></div>
+            <span id="latency" class="stats">Ping: --ms</span>
+        </div>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="drawingCanvas"></canvas>
+        <div id="cursor-layer"></div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="canvas.js"></script>
+    <script src="websocket.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
